@@ -1,16 +1,24 @@
 #![cfg_attr(not(test), no_std)]
 
-pub mod ops;
-pub mod sceau;
+#[cfg(feature = "wasm")]
+pub mod wasm;
 
+#[cfg(feature = "manifest")]
+pub mod layer;
+#[cfg(feature = "manifest")]
+pub mod ops;
+#[cfg(feature = "manifest")]
+pub mod sceau;
+#[cfg(feature = "manifest")]
+use crate::layer::{Capabilities, Layer, LayerFace, Layers, LibraryLayers, MAX_LAYERS};
+#[cfg(feature = "manifest")]
 use heapless::Vec;
+#[cfg(feature = "manifest")]
 use noun::Noun;
 
-use crate::layer::{Capabilities, Layer, LayerFace, Layers, LibraryLayers, MAX_LAYERS};
-
 #[doc = "The `layer` module contains the core abstractions and implementations for the plan layer."]
-pub mod layer;
 #[derive(Debug, Clone)]
+#[cfg(feature = "manifest")]
 pub struct Plan {
     pub branch_index: u8,
     pub directory: Noun,
@@ -19,7 +27,7 @@ pub struct Plan {
     pub layer_face: LayerFace,
     pub phenix: Layers,
 }
-
+#[cfg(feature = "manifest")]
 impl Plan {
     /// Creates a new instance of `Plan` with an empty list of layers.
     /// Crée un nouveau Plan rattaché à une branche spécifique de awq.
@@ -121,6 +129,7 @@ impl Plan {
 }
 
 #[cfg(test)]
+#[cfg(feature = "manifest")]
 mod tests {
     use super::*;
     #[test]
